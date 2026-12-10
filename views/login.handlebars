@@ -1,0 +1,35 @@
+<main>
+<div class="body-entrada">
+    <div class="entrada-container">
+        <div class="logo-container">
+            <img src="/css/sio2.png" alt="Logo SIO" class="logo-img">
+        </div>
+
+        <div class="box-corpo" style="border-radius: 12px; text-align: left;">
+            <h2 style="color: #103154; margin-bottom: 15px; text-align: center;">Entrar no SIO</h2>
+
+            {{#if erro}}
+                <p style="color: #c82333; font-weight: bold; margin-bottom: 15px; text-align: center;">{{erro}}</p>
+            {{/if}}
+
+            <form action="/login" method="POST">
+                <div class="form-coluna" style="margin-bottom: 15px;">
+                    <label for="login">Login / Usuário</label>
+                    <input type="text" id="login" name="login" class="input-sio-cinza" required autofocus>
+                </div>
+
+                <div class="form-coluna" style="margin-bottom: 20px;">
+                    <label for="senha">Senha</label>
+                    <input type="password" id="senha" name="senha" class="input-sio-cinza" required>
+                </div>
+
+                <button type="submit" class="btn-sio-enviar" style="width: 100%;">Entrar</button>
+            </form>
+
+            <div style="margin-top: 15px; text-align: center;">
+                <a href="/" style="color: #1a4a75; text-decoration: none; font-weight: bold;">⬅ Voltar à tela inicial</a>
+            </div>
+        </div>
+    </div>
+</div>
+</main>

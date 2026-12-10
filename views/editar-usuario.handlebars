@@ -1,0 +1,67 @@
+<div class="sio-dashboard-topbar">
+    <a href="/usuarios" class="btn-voltar-dashboard">⬅</a>
+
+    <div class="logo-dashboard-container">
+        <img src="/css/sio2.png" alt="Logo SIO" class="logo-dash-img">
+    </div>
+
+    <div class="texto-boas-vindas-dash">
+        SIO - Gerenciamento de Usuários
+    </div>
+</div>
+<main>
+<div style="max-width: 1000px; margin: 40px auto; padding: 0 20px; font-family: sans-serif;">
+    <div style="background-color: white; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); overflow: hidden; margin-bottom: 30px;">
+        <div style="background-color: #1e5384; color: white; padding: 15px 20px; font-size: 18px; font-weight: bold;">
+            Editar Usuário: {{usuario.nome}}
+        </div>
+
+        <form action="/usuarios/editar/{{usuario.id}}" method="POST" style="padding: 25px;">
+            <div style="display: flex; gap: 20px; margin-bottom: 20px; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 280px;">
+                    <label style="display: block; color: #1e3a5f; font-weight: bold; margin-bottom: 8px; font-size: 14px;">Nome Completo</label>
+                    <input type="text" name="nome" value="{{usuario.nome}}" required
+                           style="width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; background-color: #f9f9f9; box-sizing: border-box;">
+                </div>
+                <div style="flex: 1; min-width: 280px;">
+                    <label style="display: block; color: #1e3a5f; font-weight: bold; margin-bottom: 8px; font-size: 14px;">Tipo de Perfil</label>
+                    <select name="tipo" style="width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; background-color: #f9f9f9; box-sizing: border-box; height: 45px;">
+                        <option value="estudante" {{#if (eq usuario.tipo "estudante")}}selected{{/if}}>Estudante</option>
+                        <option value="professor" {{#if (eq usuario.tipo "professor")}}selected{{/if}}>Professor</option>
+                        <option value="responsavel" {{#if (eq usuario.tipo "responsavel")}}selected{{/if}}>Responsável</option>
+                        <option value="admin" {{#if (eq usuario.tipo "admin")}}selected{{/if}}>Admin</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 20px; margin-bottom: 20px; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 220px;">
+                    <label style="display: block; color: #1e3a5f; font-weight: bold; margin-bottom: 8px; font-size: 14px;">Login de Acesso</label>
+                    <input type="text" name="login" value="{{usuario.login}}"
+                           style="width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; background-color: #f9f9f9; box-sizing: border-box;">
+                </div>
+                <div style="flex: 1; min-width: 220px;">
+                    <label style="display: block; color: #1e3a5f; font-weight: bold; margin-bottom: 8px; font-size: 14px;">Nova Senha (deixe em branco para manter)</label>
+                    <input type="password" name="senha"
+                           style="width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; background-color: #f9f9f9; box-sizing: border-box;">
+                </div>
+            </div>
+
+            <div style="margin-bottom: 25px;">
+                <label style="display: block; color: #1e3a5f; font-weight: bold; margin-bottom: 8px; font-size: 14px;">Matrícula / Código de acesso</label>
+                <input type="text" name="matricula" value="{{usuario.matricula}}" required
+                       style="width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; background-color: #f9f9f9; box-sizing: border-box;">
+            </div>
+
+            <div style="display: flex; gap: 15px; align-items: center;">
+                <button type="submit" style="background-color: #24b363; color: white; border: none; padding: 12px 24px; font-size: 16px; font-weight: bold; border-radius: 6px; cursor: pointer;">
+                    Salvar Alterações
+                </button>
+                <a href="/usuarios" style="color: #666; text-decoration: none; font-size: 14px; font-weight: bold; padding: 12px 15px; border-radius: 6px; border: 1px solid #ccc; background-color: #fff;">
+                    Cancelar
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+</main>

@@ -1,0 +1,32 @@
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/ocorrencias.css">
+
+<div class="sio-dashboard-topbar">
+    <a href="/ocorrencias" class="btn-voltar-dashboard">⬅</a>
+
+    <div class="logo-dashboard-container">
+        <img src="/css/sio2.png" alt="Logo SIO" class="logo-dash-img">
+    </div>
+
+    <div class="texto-boas-vindas-dash">
+        Detalhes da Ocorrência
+    </div>
+</div>
+<main>
+<div class="main-content">
+    <div class="box-titulo">📄 Ocorrência #{{ocorrencia.id}}</div>
+    <div class="box-corpo">
+        <p style="margin-bottom: 10px;"><strong>Aluno:</strong> {{ocorrencia.aluno}}</p>
+        <p style="margin-bottom: 10px;"><strong>Turma:</strong> {{ocorrencia.turma}}</p>
+        <p style="margin-bottom: 10px;"><strong>Data:</strong> {{ocorrencia.data_ocorrencia}}</p>
+        <p style="margin-bottom: 10px;"><strong>Tipo de Infração:</strong> {{ocorrencia.tipo_infracao}}</p>
+        <p style="margin-bottom: 10px;"><strong>Nível:</strong> {{ocorrencia.nivel}}</p>
+        <p style="margin-top: 15px;"><strong>Descrição:</strong><br>{{ocorrencia.descricao}}</p>
+
+        <div class="botoes">
+            <a href="/ocorrencias/editar/{{ocorrencia.id}}" class="btn-sio-enviar" style="text-decoration:none;">Editar</a>
+            <a href="/ocorrencias" class="btn-cancelar">Voltar</a>
+        </div>
+    </div>
+</div>
+</main>

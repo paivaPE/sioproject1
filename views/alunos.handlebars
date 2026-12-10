@@ -1,0 +1,40 @@
+<div class="sio-dashboard-topbar">
+    <a href="/dashboard" class="btn-voltar-dashboard">⬅</a>
+
+    <div class="logo-dashboard-container">
+        <img src="/css/sio2.png" alt="Logo SIO" class="logo-dash-img">
+    </div>
+
+    <div class="texto-boas-vindas-dash">
+        SIO - Lista de Alunos
+    </div>
+</div>
+<main>
+<div class="main-content" style="padding: 20px 10%;">
+    <div class="box-titulo">Estudantes Cadastrados</div>
+    <div class="box-corpo">
+        <table class="sio-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Matrícula</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each alunos}}
+                <tr>
+                    <td>{{this.id}}</td>
+                    <td><strong>{{this.nome}}</strong></td>
+                    <td>{{this.matricula}}</td>
+                </tr>
+                {{else}}
+                <tr>
+                    <td colspan="3" style="text-align: center; padding: 20px; color: #7f8c8d;">Nenhum aluno cadastrado.</td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
+</div>
+</main>

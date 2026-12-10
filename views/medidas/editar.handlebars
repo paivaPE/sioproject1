@@ -1,0 +1,53 @@
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/medidas.css">
+
+<div class="sio-dashboard-topbar">
+    <a href="/medidas" class="btn-voltar-dashboard">⬅</a>
+
+    <div class="logo-dashboard-container">
+        <img src="/css/sio2.png" alt="Logo SIO" class="logo-dash-img">
+    </div>
+
+    <div class="texto-boas-vindas-dash">
+        Bem vindo ao SIO - Sistema Integrado de Ocorrências
+    </div>
+</div>
+<main>
+<div class="main-content">
+    <div class="titulo">✏️ EDITAR MEDIDA DISCIPLINAR</div>
+
+    <div class="card">
+        <form action="/medidas/atualizar/{{medida.id}}" method="POST">
+            <div class="campo">
+                <label>Nome</label>
+                <input type="text" name="nome" value="{{medida.nome}}" required>
+            </div>
+
+            <div class="campo">
+                <label>Descrição</label>
+                <textarea name="descricao" required>{{medida.descricao}}</textarea>
+            </div>
+
+            <div class="linha">
+                <div class="campo">
+                    <label>Duração</label>
+                    <input type="text" name="duracao" value="{{medida.duracao}}" required>
+                </div>
+
+                <div class="campo">
+                    <label>Status</label>
+                    <select name="ativo">
+                        <option value="Ativa" {{#if (eq medida.ativo "Ativa")}}selected{{/if}}>Ativa</option>
+                        <option value="Inativa" {{#if (eq medida.ativo "Inativa")}}selected{{/if}}>Inativa</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="botoes">
+                <button type="submit" class="btn-sio-enviar">Salvar Alterações</button>
+                <a href="/medidas" class="btn-cancelar">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+</main>
